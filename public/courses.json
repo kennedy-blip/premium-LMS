@@ -1,0 +1,684 @@
+[
+  {
+    "id": "react-masterclass",
+    "title": "React Masterclass: Build Modern Web Apps",
+    "description": "Master React from fundamentals to advanced patterns including hooks, context, performance optimization, and real-world application architecture. Build production-ready apps with modern best practices.",
+    "instructor": "Sarah Chen",
+    "instructorBio": "Senior Frontend Engineer at Meta with 10+ years of experience. Google Developer Expert in Web Technologies.",
+    "category": "Web Development",
+    "level": "Intermediate",
+    "duration": "24 hours",
+    "rating": 4.8,
+    "reviewCount": 2847,
+    "studentsCount": 15420,
+    "image": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&h=450&fit=crop",
+    "tags": ["React", "JavaScript", "Frontend", "TypeScript", "Hooks"],
+    "price": "Free",
+    "modules": [
+      {
+        "id": "react-m1",
+        "title": "Getting Started with React",
+        "lessons": [
+          {
+            "id": "react-m1-l1",
+            "title": "Introduction to React and the Virtual DOM",
+            "duration": "12 min",
+            "type": "video",
+            "videoId": "Tn6-PIqc4UM",
+            "content": "Learn what React is, how the Virtual DOM works, and why React has become the dominant UI library for building web applications."
+          },
+          {
+            "id": "react-m1-l2",
+            "title": "Setting Up Your Development Environment",
+            "duration": "8 min",
+            "type": "video",
+            "videoId": "Ke90Tje7VS0",
+            "content": "Set up Node.js, VS Code, and create your first React application using Vite. We'll also configure essential developer tools."
+          },
+          {
+            "id": "react-m1-l3",
+            "title": "JSX Deep Dive",
+            "duration": "15 min",
+            "type": "reading",
+            "content": "## JSX Deep Dive\n\nJSX is a syntax extension for JavaScript that allows you to write HTML-like code within your JavaScript. While it looks like template syntax, JSX is actually syntactic sugar for `React.createElement()` calls.\n\n### Key Concepts:\n\n1. **Expressions**: Use curly braces `{}` to embed JavaScript expressions\n2. **Attributes**: Use camelCase for HTML attributes (className, onClick)\n3. **Children**: JSX elements can be nested just like HTML\n4. **Fragment**: Use `<>...</>` to wrap multiple elements without extra nodes\n\n### Example:\n```jsx\nconst element = <h1>Hello, {name}!</h1>;\n```\n\n### Best Practices:\n- Always close self-closing tags: `<img src=\"...\" />`\n- Use parentheses for multi-line JSX\n- Keep JSX expressions simple and readable"
+          },
+          {
+            "id": "react-m1-l4",
+            "title": "Components and Props",
+            "duration": "18 min",
+            "type": "video",
+            "videoId": "kLuk8ir4m2U",
+            "content": "Understand the building blocks of React applications — components. Learn about functional components, props, and component composition patterns."
+          },
+          {
+            "id": "react-m1-q1",
+            "title": "Module 1 Quiz",
+            "duration": "10 min",
+            "type": "quiz",
+            "content": "Test your understanding of React fundamentals.",
+            "quizQuestions": [
+              {
+                "question": "What is the Virtual DOM?",
+                "options": ["A direct copy of the browser DOM", "A lightweight JavaScript representation of the real DOM", "A CSS framework", "A browser API"],
+                "correctIndex": 1
+              },
+              {
+                "question": "How do you embed JavaScript expressions in JSX?",
+                "options": ["Using double quotes", "Using curly braces {}", "Using angle brackets", "Using parentheses ()"],
+                "correctIndex": 1
+              },
+              {
+                "question": "What is the correct JSX attribute for CSS classes?",
+                "options": ["class", "styleClass", "className", "cssClass"],
+                "correctIndex": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "react-m2",
+        "title": "React Hooks & State Management",
+        "lessons": [
+          {
+            "id": "react-m2-l1",
+            "title": "useState: Managing Component State",
+            "duration": "16 min",
+            "type": "video",
+            "videoId": "4pO-HcG2igk",
+            "content": "Deep dive into useState hook. Learn about state initialization, functional updates, and common patterns for managing local component state."
+          },
+          {
+            "id": "react-m2-l2",
+            "title": "useEffect: Side Effects in React",
+            "duration": "20 min",
+            "type": "video",
+            "videoId": "UVhIMwHDS7k",
+            "content": "Master the useEffect hook for handling side effects like data fetching, subscriptions, and DOM manipulation. Understand the dependency array and cleanup functions."
+          },
+          {
+            "id": "react-m2-l3",
+            "title": "Custom Hooks",
+            "duration": "14 min",
+            "type": "reading",
+            "content": "## Custom Hooks\n\nCustom Hooks allow you to extract and reuse stateful logic across multiple components.\n\n### Rules:\n1. Always start the name with `use`\n2. Only call hooks at the top level\n3. Only call hooks from React functions\n\n### Example:\n```javascript\nfunction useLocalStorage(key, initialValue) {\n  const [value, setValue] = useState(() => {\n    const stored = localStorage.getItem(key);\n    return stored ? JSON.parse(stored) : initialValue;\n  });\n\n  useEffect(() => {\n    localStorage.setItem(key, JSON.stringify(value));\n  }, [key, value]);\n\n  return [value, setValue];\n}\n```\n\nThis pattern is the foundation of the headless LMS architecture — storing progress in localStorage!"
+          },
+          {
+            "id": "react-m2-l4",
+            "title": "useContext and Context API",
+            "duration": "18 min",
+            "type": "video",
+            "videoId": "lhMKvyERB8w",
+            "content": "Learn to share state across your component tree without prop drilling. Build a theme context and user authentication context."
+          },
+          {
+            "id": "react-m2-q1",
+            "title": "Module 2 Quiz",
+            "duration": "10 min",
+            "type": "quiz",
+            "content": "Test your knowledge of React Hooks.",
+            "quizQuestions": [
+              {
+                "question": "What does the useEffect dependency array control?",
+                "options": ["Component styling", "When the effect re-runs", "Memory allocation", "Rendering order"],
+                "correctIndex": 1
+              },
+              {
+                "question": "Custom hook names must start with what?",
+                "options": ["hook", "custom", "use", "get"],
+                "correctIndex": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "react-m3",
+        "title": "Advanced Patterns & Performance",
+        "lessons": [
+          {
+            "id": "react-m3-l1",
+            "title": "React.memo and useMemo",
+            "duration": "15 min",
+            "type": "video",
+            "videoId": "7A5X_iMVER0",
+            "content": "Optimize your React applications using memoization techniques. Learn when and where to use React.memo, useMemo, and useCallback."
+          },
+          {
+            "id": "react-m3-l2",
+            "title": "Code Splitting and Lazy Loading",
+            "duration": "12 min",
+            "type": "video",
+            "videoId": "JTkU8TCPsrw",
+            "content": "Improve your app's load time with dynamic imports and React.lazy. Implement route-based code splitting for optimal performance."
+          },
+          {
+            "id": "react-m3-l3",
+            "title": "Building a Production App",
+            "duration": "25 min",
+            "type": "reading",
+            "content": "## Building a Production React App\n\n### Architecture Decisions\nWhen building for production, consider:\n\n1. **Folder Structure**: Feature-based vs type-based organization\n2. **State Management**: Local state vs Context vs external libraries\n3. **API Layer**: Custom hooks with fetch/axios, error handling\n4. **Testing**: Unit tests with Jest, component tests with Testing Library\n\n### Performance Checklist:\n- ✅ Use React.memo for expensive components\n- ✅ Implement code splitting\n- ✅ Optimize images and assets\n- ✅ Use production builds\n- ✅ Implement proper error boundaries\n\n### Deployment:\nBuild with `npm run build` and deploy to Vercel, Netlify, or any static hosting."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "python-data-science",
+    "title": "Python for Data Science & Machine Learning",
+    "description": "Learn Python from scratch and master data science libraries including NumPy, Pandas, Matplotlib, and Scikit-learn. Build real ML models and deploy them.",
+    "instructor": "Dr. James Rodriguez",
+    "instructorBio": "Data Science Lead at Google. PhD in Machine Learning from Stanford. Author of 'Practical Python for Data Scientists'.",
+    "category": "Data Science",
+    "level": "Beginner",
+    "duration": "32 hours",
+    "rating": 4.9,
+    "reviewCount": 4231,
+    "studentsCount": 23150,
+    "image": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800&h=450&fit=crop",
+    "tags": ["Python", "Data Science", "Machine Learning", "NumPy", "Pandas"],
+    "price": "Free",
+    "modules": [
+      {
+        "id": "py-m1",
+        "title": "Python Fundamentals",
+        "lessons": [
+          {
+            "id": "py-m1-l1",
+            "title": "Python Basics: Variables and Data Types",
+            "duration": "14 min",
+            "type": "video",
+            "videoId": "rfscVS0vtbw",
+            "content": "Start your Python journey with the fundamentals. Learn about variables, data types, operators, and basic input/output."
+          },
+          {
+            "id": "py-m1-l2",
+            "title": "Control Flow and Functions",
+            "duration": "18 min",
+            "type": "video",
+            "videoId": "rfscVS0vtbw",
+            "content": "Master Python's control flow statements, loops, and learn to write reusable functions with proper docstrings."
+          },
+          {
+            "id": "py-m1-l3",
+            "title": "Working with Lists and Dictionaries",
+            "duration": "12 min",
+            "type": "reading",
+            "content": "## Lists and Dictionaries in Python\n\n### Lists\nLists are ordered, mutable collections:\n```python\nfruits = ['apple', 'banana', 'cherry']\nfruits.append('date')\nprint(fruits[0])  # apple\n```\n\n### Dictionaries\nDictionaries store key-value pairs:\n```python\nstudent = {\n    'name': 'Alice',\n    'age': 25,\n    'courses': ['Math', 'CS']\n}\nprint(student['name'])  # Alice\n```\n\n### Comprehensions\nPython's elegant way to create collections:\n```python\nsquares = [x**2 for x in range(10)]\neven_squares = {x: x**2 for x in range(10) if x % 2 == 0}\n```"
+          },
+          {
+            "id": "py-m1-q1",
+            "title": "Module 1 Quiz",
+            "duration": "8 min",
+            "type": "quiz",
+            "content": "Test your Python fundamentals.",
+            "quizQuestions": [
+              {
+                "question": "What type is the result of 3 / 2 in Python 3?",
+                "options": ["int", "float", "double", "string"],
+                "correctIndex": 1
+              },
+              {
+                "question": "Which method adds an item to the end of a list?",
+                "options": ["add()", "insert()", "append()", "push()"],
+                "correctIndex": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "py-m2",
+        "title": "Data Analysis with Pandas & NumPy",
+        "lessons": [
+          {
+            "id": "py-m2-l1",
+            "title": "Introduction to NumPy Arrays",
+            "duration": "20 min",
+            "type": "video",
+            "videoId": "QUT1VHiLmmI",
+            "content": "Learn the foundation of scientific computing in Python. Understand NumPy arrays, broadcasting, and vectorized operations."
+          },
+          {
+            "id": "py-m2-l2",
+            "title": "Pandas: DataFrames and Series",
+            "duration": "22 min",
+            "type": "video",
+            "videoId": "vmC2QH9G5E8",
+            "content": "Master Pandas for data manipulation. Create DataFrames, filter data, handle missing values, and perform groupby operations."
+          },
+          {
+            "id": "py-m2-l3",
+            "title": "Data Visualization with Matplotlib",
+            "duration": "16 min",
+            "type": "video",
+            "videoId": "UO98lJQ3QGI",
+            "content": "Create stunning visualizations. Learn bar charts, scatter plots, histograms, and customize your plots for presentations."
+          }
+        ]
+      },
+      {
+        "id": "py-m3",
+        "title": "Machine Learning with Scikit-learn",
+        "lessons": [
+          {
+            "id": "py-m3-l1",
+            "title": "Introduction to Machine Learning",
+            "duration": "15 min",
+            "type": "video",
+            "videoId": "ukzFI9rgwfU",
+            "content": "Understand the ML landscape: supervised vs unsupervised learning, classification vs regression, and the ML workflow."
+          },
+          {
+            "id": "py-m3-l2",
+            "title": "Building Your First ML Model",
+            "duration": "25 min",
+            "type": "video",
+            "videoId": "ukzFI9rgwfU",
+            "content": "Build a complete ML pipeline: data preprocessing, model training with Scikit-learn, evaluation, and prediction."
+          },
+          {
+            "id": "py-m3-l3",
+            "title": "Model Evaluation and Hyperparameter Tuning",
+            "duration": "18 min",
+            "type": "reading",
+            "content": "## Model Evaluation\n\n### Metrics:\n- **Classification**: Accuracy, Precision, Recall, F1-Score\n- **Regression**: MSE, RMSE, MAE, R²\n\n### Cross-Validation:\n```python\nfrom sklearn.model_selection import cross_val_score\nscores = cross_val_score(model, X, y, cv=5)\nprint(f'Mean accuracy: {scores.mean():.2f}')\n```\n\n### Grid Search:\n```python\nfrom sklearn.model_selection import GridSearchCV\nparams = {'n_estimators': [50, 100, 200]}\ngrid = GridSearchCV(model, params, cv=5)\ngrid.fit(X_train, y_train)\n```"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ui-ux-design",
+    "title": "UI/UX Design: From Research to Prototype",
+    "description": "Learn the complete UX design process from user research and wireframing to high-fidelity prototypes in Figma. Includes design systems and accessibility.",
+    "instructor": "Emily Park",
+    "instructorBio": "Design Director at Airbnb. Formerly at IDEO. Masters in Human-Computer Interaction from Carnegie Mellon.",
+    "category": "Design",
+    "level": "Beginner",
+    "duration": "18 hours",
+    "rating": 4.7,
+    "reviewCount": 1856,
+    "studentsCount": 9870,
+    "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=450&fit=crop",
+    "tags": ["UI/UX", "Figma", "Design Systems", "Prototyping", "Accessibility"],
+    "price": "Free",
+    "modules": [
+      {
+        "id": "ux-m1",
+        "title": "Design Thinking & Research",
+        "lessons": [
+          {
+            "id": "ux-m1-l1",
+            "title": "Introduction to UX Design",
+            "duration": "10 min",
+            "type": "video",
+            "videoId": "OevUXsEJy6I",
+            "content": "Understand what UX design is, its history, and why it matters. Learn the difference between UI and UX."
+          },
+          {
+            "id": "ux-m1-l2",
+            "title": "User Research Methods",
+            "duration": "16 min",
+            "type": "video",
+            "videoId": "OevUXsEJy6I",
+            "content": "Explore qualitative and quantitative research methods: interviews, surveys, card sorting, and usability testing."
+          },
+          {
+            "id": "ux-m1-l3",
+            "title": "Creating User Personas",
+            "duration": "12 min",
+            "type": "reading",
+            "content": "## User Personas\n\nPersonas are fictional characters that represent your target users. They help keep design decisions user-centered.\n\n### Creating Effective Personas:\n1. **Demographics**: Age, occupation, technical proficiency\n2. **Goals**: What they want to accomplish\n3. **Pain Points**: Current frustrations\n4. **Behaviors**: How they currently solve the problem\n\n### Template:\n```\nName: Tech-Savvy Tina\nAge: 28\nOccupation: Software Developer\nGoal: Learn new skills quickly\nFrustration: Too many courses, hard to track progress\n```\n\nThis is exactly the persona we designed our LMS for!"
+          },
+          {
+            "id": "ux-m1-q1",
+            "title": "Module 1 Quiz",
+            "duration": "8 min",
+            "type": "quiz",
+            "content": "Test your UX research knowledge.",
+            "quizQuestions": [
+              {
+                "question": "What is the primary goal of UX design?",
+                "options": ["Making things look pretty", "Improving user satisfaction and usability", "Increasing ad revenue", "Reducing development time"],
+                "correctIndex": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ux-m2",
+        "title": "Wireframing & Prototyping in Figma",
+        "lessons": [
+          {
+            "id": "ux-m2-l1",
+            "title": "Wireframing Fundamentals",
+            "duration": "14 min",
+            "type": "video",
+            "videoId": "FTpYFR0CMjA",
+            "content": "Learn low-fidelity wireframing techniques. Understand layout, information hierarchy, and user flows."
+          },
+          {
+            "id": "ux-m2-l2",
+            "title": "Figma for Beginners",
+            "duration": "20 min",
+            "type": "video",
+            "videoId": "FTpYFR0CMjA",
+            "content": "Get hands-on with Figma. Learn frames, components, auto-layout, and basic prototyping interactions."
+          },
+          {
+            "id": "ux-m2-l3",
+            "title": "Design Systems",
+            "duration": "15 min",
+            "type": "reading",
+            "content": "## Design Systems\n\nA design system is a collection of reusable components guided by clear standards.\n\n### Core Elements:\n- **Design Tokens**: Colors, typography, spacing\n- **Components**: Buttons, inputs, cards\n- **Patterns**: Forms, navigation, modals\n- **Documentation**: Usage guidelines and examples\n\n### Benefits:\n1. Consistency across products\n2. Faster development\n3. Easier maintenance\n4. Better accessibility"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cloud-architecture",
+    "title": "Cloud Architecture with AWS",
+    "description": "Design scalable, resilient cloud architectures on AWS. Covers EC2, S3, Lambda, DynamoDB, API Gateway, and infrastructure as code with CloudFormation.",
+    "instructor": "Michael Torres",
+    "instructorBio": "Solutions Architect at AWS. 12x AWS certified. Former NASA software engineer turned cloud evangelist.",
+    "category": "Cloud Computing",
+    "level": "Advanced",
+    "duration": "28 hours",
+    "rating": 4.6,
+    "reviewCount": 1543,
+    "studentsCount": 8230,
+    "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=450&fit=crop",
+    "tags": ["AWS", "Cloud", "DevOps", "Serverless", "Microservices"],
+    "price": "Free",
+    "modules": [
+      {
+        "id": "aws-m1",
+        "title": "AWS Core Services",
+        "lessons": [
+          {
+            "id": "aws-m1-l1",
+            "title": "AWS Global Infrastructure Overview",
+            "duration": "12 min",
+            "type": "video",
+            "videoId": "KOBxExUwYHc",
+            "content": "Understand AWS regions, availability zones, edge locations, and how to choose the right region for your workload."
+          },
+          {
+            "id": "aws-m1-l2",
+            "title": "EC2 and Compute Services",
+            "duration": "22 min",
+            "type": "video",
+            "videoId": "KOBxExUwYHc",
+            "content": "Deep dive into EC2 instances, auto-scaling groups, load balancers, and when to use containers (ECS/EKS) vs serverless (Lambda)."
+          },
+          {
+            "id": "aws-m1-l3",
+            "title": "S3 and Storage Options",
+            "duration": "16 min",
+            "type": "video",
+            "videoId": "KOBxExUwYHc",
+            "content": "Master Amazon S3 for object storage. Learn about storage classes, lifecycle policies, and static website hosting."
+          },
+          {
+            "id": "aws-m1-q1",
+            "title": "Module 1 Quiz",
+            "duration": "10 min",
+            "type": "quiz",
+            "content": "Test your AWS core services knowledge.",
+            "quizQuestions": [
+              {
+                "question": "What is an AWS Availability Zone?",
+                "options": ["A geographic area", "One or more discrete data centers", "A type of EC2 instance", "A security feature"],
+                "correctIndex": 1
+              },
+              {
+                "question": "Which S3 storage class is most cost-effective for infrequent access?",
+                "options": ["S3 Standard", "S3 Glacier", "S3 Standard-IA", "S3 One Zone-IA"],
+                "correctIndex": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aws-m2",
+        "title": "Serverless Architecture",
+        "lessons": [
+          {
+            "id": "aws-m2-l1",
+            "title": "AWS Lambda Deep Dive",
+            "duration": "18 min",
+            "type": "video",
+            "videoId": "KOBxExUwYHc",
+            "content": "Master AWS Lambda: handler functions, layers, environment variables, and best practices for production serverless applications."
+          },
+          {
+            "id": "aws-m2-l2",
+            "title": "API Gateway and DynamoDB",
+            "duration": "20 min",
+            "type": "video",
+            "videoId": "KOBxExUwYHc",
+            "content": "Build RESTful APIs with API Gateway and use DynamoDB as a lightning-fast NoSQL database. Design single-table patterns."
+          },
+          {
+            "id": "aws-m2-l3",
+            "title": "Serverless Best Practices",
+            "duration": "14 min",
+            "type": "reading",
+            "content": "## Serverless Best Practices\n\n### Lambda Optimization:\n- Keep handler functions small and focused\n- Use provisioned concurrency for latency-sensitive apps\n- Minimize cold starts with lightweight runtimes\n- Use layers for shared dependencies\n\n### API Gateway:\n- Use request validation\n- Implement rate limiting\n- Enable caching for GET endpoints\n- Use custom domain names\n\n### DynamoDB:\n- Design for access patterns, not data entities\n- Use GSIs for flexible querying\n- Implement optimistic locking\n- Use DAX for read-heavy workloads"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blockchain-web3",
+    "title": "Blockchain & Web3 Development",
+    "description": "Build decentralized applications from scratch. Learn Solidity, smart contracts, DeFi protocols, and how to interact with Ethereum using ethers.js and Hardhat.",
+    "instructor": "Aisha Patel",
+    "instructorBio": "Blockchain Engineer at ConsenSys. Core contributor to MetaMask. Speaker at ETH Denver and DevCon.",
+    "category": "Web3",
+    "level": "Intermediate",
+    "duration": "20 hours",
+    "rating": 4.5,
+    "reviewCount": 982,
+    "studentsCount": 5640,
+    "image": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&h=450&fit=crop",
+    "tags": ["Blockchain", "Solidity", "Ethereum", "Web3", "Smart Contracts"],
+    "price": "Free",
+    "modules": [
+      {
+        "id": "web3-m1",
+        "title": "Blockchain Fundamentals",
+        "lessons": [
+          {
+            "id": "web3-m1-l1",
+            "title": "What is Blockchain?",
+            "duration": "14 min",
+            "type": "video",
+            "videoId": "SSo_EIwHSd4",
+            "content": "Understand blockchain technology from first principles. Learn about consensus mechanisms, blocks, chains, and decentralization."
+          },
+          {
+            "id": "web3-m1-l2",
+            "title": "Ethereum and Smart Contracts",
+            "duration": "18 min",
+            "type": "video",
+            "videoId": "SSo_EIwHSd4",
+            "content": "Explore Ethereum's architecture, the EVM, gas mechanics, and how smart contracts enable trustless computation."
+          },
+          {
+            "id": "web3-m1-q1",
+            "title": "Module 1 Quiz",
+            "duration": "8 min",
+            "type": "quiz",
+            "content": "Test your blockchain fundamentals.",
+            "quizQuestions": [
+              {
+                "question": "What is a smart contract?",
+                "options": ["A legal document", "Self-executing code on a blockchain", "A type of cryptocurrency", "A blockchain wallet"],
+                "correctIndex": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "web3-m2",
+        "title": "Solidity Programming",
+        "lessons": [
+          {
+            "id": "web3-m2-l1",
+            "title": "Solidity Basics",
+            "duration": "20 min",
+            "type": "video",
+            "videoId": "SSo_EIwHSd4",
+            "content": "Learn Solidity syntax, data types, functions, modifiers, and events. Write your first smart contract."
+          },
+          {
+            "id": "web3-m2-l2",
+            "title": "Building a DeFi Application",
+            "duration": "25 min",
+            "type": "reading",
+            "content": "## Building a DeFi Application\n\n### Smart Contract Structure:\n```solidity\n// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract SimpleToken {\n    string public name = \"LearnToken\";\n    mapping(address => uint256) public balances;\n    \n    function transfer(address to, uint256 amount) public {\n        require(balances[msg.sender] >= amount);\n        balances[msg.sender] -= amount;\n        balances[to] += amount;\n    }\n}\n```\n\n### Security Best Practices:\n1. Always use the latest compiler version\n2. Use OpenZeppelin libraries\n3. Implement reentrancy guards\n4. Write comprehensive tests\n5. Get audits before mainnet deployment"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cybersecurity",
+    "title": "Cybersecurity Fundamentals",
+    "description": "Learn to protect systems and networks from cyber threats. Covers encryption, network security, ethical hacking, and incident response methodologies.",
+    "instructor": "Dr. Lisa Wang",
+    "instructorBio": "Chief Security Officer at CrowdStrike. Former NSA cybersecurity analyst. CISSP and CEH certified.",
+    "category": "Cybersecurity",
+    "level": "Beginner",
+    "duration": "22 hours",
+    "rating": 4.7,
+    "reviewCount": 2103,
+    "studentsCount": 11890,
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=450&fit=crop",
+    "tags": ["Cybersecurity", "Encryption", "Network Security", "Ethical Hacking"],
+    "price": "Free",
+    "modules": [
+      {
+        "id": "sec-m1",
+        "title": "Security Foundations",
+        "lessons": [
+          {
+            "id": "sec-m1-l1",
+            "title": "The Cybersecurity Landscape",
+            "duration": "12 min",
+            "type": "video",
+            "videoId": "inWWhr5tnEA",
+            "content": "Overview of modern cybersecurity threats, the CIA triad, and why security matters for every developer."
+          },
+          {
+            "id": "sec-m1-l2",
+            "title": "Cryptography Fundamentals",
+            "duration": "18 min",
+            "type": "video",
+            "videoId": "inWWhr5tnEA",
+            "content": "Understand symmetric and asymmetric encryption, hashing, digital signatures, and TLS/SSL."
+          },
+          {
+            "id": "sec-m1-l3",
+            "title": "OWASP Top 10 Vulnerabilities",
+            "duration": "20 min",
+            "type": "reading",
+            "content": "## OWASP Top 10\n\nThe most critical web application security risks:\n\n1. **Broken Access Control** - Improper permission checks\n2. **Cryptographic Failures** - Weak encryption or no encryption\n3. **Injection** - SQL, NoSQL, OS command injection\n4. **Insecure Design** - Missing security controls in design\n5. **Security Misconfiguration** - Default configs, open cloud storage\n6. **Vulnerable Components** - Outdated libraries with known CVEs\n7. **Auth Failures** - Weak passwords, missing MFA\n8. **Data Integrity Failures** - Untrusted data, no integrity checks\n9. **Logging Failures** - Missing audit trails\n10. **SSRF** - Server-side request forgery\n\n### Defense:\n- Always validate input\n- Use parameterized queries\n- Implement proper authentication\n- Keep dependencies updated\n- Use HTTPS everywhere"
+          },
+          {
+            "id": "sec-m1-q1",
+            "title": "Module 1 Quiz",
+            "duration": "10 min",
+            "type": "quiz",
+            "content": "Test your cybersecurity knowledge.",
+            "quizQuestions": [
+              {
+                "question": "What does the CIA triad stand for?",
+                "options": ["Central Intelligence Agency", "Confidentiality, Integrity, Availability", "Crypto, Identity, Access", "Certified Information Auditor"],
+                "correctIndex": 1
+              },
+              {
+                "question": "What is the best defense against SQL injection?",
+                "options": ["Firewall rules", "Parameterized queries", "Input length limits", "Encryption"],
+                "correctIndex": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mobile-flutter",
+    "title": "Mobile App Development with Flutter",
+    "description": "Build beautiful, natively compiled mobile applications for iOS and Android from a single Dart codebase. Includes state management, animations, and deployment.",
+    "instructor": "Alex Kumar",
+    "instructorBio": "Mobile Engineering Lead at Spotify. GDE for Flutter. Created 20+ published Flutter packages on pub.dev.",
+    "category": "Mobile Development",
+    "level": "Intermediate",
+    "duration": "26 hours",
+    "rating": 4.8,
+    "reviewCount": 1678,
+    "studentsCount": 10230,
+    "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=450&fit=crop",
+    "tags": ["Flutter", "Dart", "Mobile", "iOS", "Android"],
+    "price": "Free",
+    "modules": [
+      {
+        "id": "flutter-m1",
+        "title": "Flutter & Dart Basics",
+        "lessons": [
+          {
+            "id": "flutter-m1-l1",
+            "title": "Introduction to Flutter",
+            "duration": "10 min",
+            "type": "video",
+            "videoId": "VPvVD8t02Uc",
+            "content": "Understand what Flutter is, how it differs from React Native, and why businesses are choosing Flutter for cross-platform development."
+          },
+          {
+            "id": "flutter-m1-l2",
+            "title": "Dart Language Fundamentals",
+            "duration": "16 min",
+            "type": "video",
+            "videoId": "VPvVD8t02Uc",
+            "content": "Learn Dart: a modern, object-oriented language with a familiar syntax. Covers types, null safety, async/await, and collections."
+          },
+          {
+            "id": "flutter-m1-l3",
+            "title": "Widgets: Building Blocks of Flutter",
+            "duration": "14 min",
+            "type": "reading",
+            "content": "## Flutter Widgets\n\nEverything in Flutter is a widget. Widgets describe what their view should look like given their current configuration and state.\n\n### Stateless vs Stateful:\n- **StatelessWidget**: Immutable, rebuilds when parent changes\n- **StatefulWidget**: Maintains state that can change over time\n\n### Common Widgets:\n```dart\nColumn(\n  children: [\n    Text('Hello', style: TextStyle(fontSize: 24)),\n    ElevatedButton(\n      onPressed: () {},\n      child: Text('Click Me'),\n    ),\n  ],\n)\n```\n\n### Layout Widgets:\n- `Container`, `Row`, `Column`, `Stack`\n- `Padding`, `Align`, `Center`\n- `ListView`, `GridView`, `Expanded`"
+          },
+          {
+            "id": "flutter-m1-q1",
+            "title": "Module 1 Quiz",
+            "duration": "8 min",
+            "type": "quiz",
+            "content": "Test your Flutter fundamentals.",
+            "quizQuestions": [
+              {
+                "question": "What language does Flutter use?",
+                "options": ["JavaScript", "Kotlin", "Dart", "Swift"],
+                "correctIndex": 2
+              },
+              {
+                "question": "What is the fundamental building block in Flutter?",
+                "options": ["Component", "Widget", "Element", "Module"],
+                "correctIndex": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
